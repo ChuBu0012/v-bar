@@ -1,0 +1,76 @@
+/* V bar — Warm Specialty Café Design Tokens (Light Mode Only) */
+
+:root {
+  /* Morning Oat & Warm Espresso */
+  --color-canvas: #fbf7f0;
+  --color-surface: #f3eae0;
+  --color-surface-raised: #e9ddd0;
+  --color-ink: #2a1c13;
+  --color-body: #4a3527;
+  --color-muted: #826958;
+  --color-faint: #a18977;
+  --color-hairline: #e3d5c3;
+  --color-neutral-dark: #3b281c;
+
+  /* Café Accents */
+  --color-primary: #c26430;
+  --color-primary-hover: #aa5323;
+  --color-on-primary: #fffdf9;
+  --color-accent: #d4954b;
+  --color-accent-outline: #c26430;
+  --color-accent-warm: #c26430;
+  --color-focus-ring: #c26430;
+
+  /* Cozy Translucent Surfaces */
+  --surface-header: rgba(251, 247, 240, 0.86);
+  --surface-dock: rgba(255, 252, 247, 0.90);
+  --surface-pill-active: #2a1c13;
+  --color-on-pill-active: #fbf7f0;
+  --surface-pill-hover: rgba(42, 28, 19, 0.06);
+  --surface-callout: rgba(255, 252, 247, 0.96);
+  --surface-stage-bg: #fbf7f0;
+  --stage-glow: rgba(212, 149, 75, 0.13);
+  --shadow-soft: 0 10px 30px rgba(42, 28, 19, 0.07);
+
+  color-scheme: light;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-text: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-heading-sm: 19px;
+  --text-body-md: 16px;
+  --text-body-sm: 14px;
+  --text-body-xs: 12px;
+
+  /* Spacing Scale */
+  --space-xxs: 8px;
+  --space-xs: 12px;
+  --space-sm: 16px;
+  --space-md: 20px;
+  --space-lg: 24px;
+
+  /* Warm Rounded Radius Scale */
+  --radius-xs: 12px;
+  --radius-sm: 14px;
+  --radius-md: 24px;
+  --radius-full: 9999px;
+
+  /* Opacity Scale */
+  --opacity-disabled: 0.36;
+
+  /* Layout Dimensions */
+  --header-height: 54px;
+  --touch-target: 44px;
+
+  /* Z-index Scale */
+  --z-stage: 1;
+  --z-header: 20;
+  --z-dock: 25;
+
+  /* Motion */
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}

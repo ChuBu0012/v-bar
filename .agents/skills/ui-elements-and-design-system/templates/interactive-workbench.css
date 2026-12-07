@@ -1,0 +1,651 @@
+/* ==========================================================================
+   Interactive Learning Workbench — Original Design System & UI Stylesheet
+   Synthesized Aesthetic: Tactile Technical Manual & Inked Blueprint
+   Zero external dependencies | Pure CSS with light-dark() + OKLCH tokens
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* 1. Typography Pairings (Self-hosted .woff2 recommended) */
+  --font-display: 'Barlow Condensed', 'Barlow Semi Condensed', 'Noto Sans Thai', system-ui, sans-serif;
+  --font-body: 'Inter', 'Barlow', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --text-xs: 0.75rem;      /* 12px: badges, axis ticks, byte offsets */
+  --text-sm: 0.8125rem;    /* 13px: inspector specs, table cells, callouts */
+  --text-base: 0.9375rem;  /* 15px: narrative copy */
+  --text-lg: 1.125rem;     /* 18px: card headings */
+  --text-xl: 1.5rem;       /* 24px: lesson title */
+
+  /* 2. Surfaces — Warm Parchment (Light) <-> Deep Ink Slate (Dark) in OKLCH */
+  --surface-canvas: light-dark(oklch(0.945 0.020 82), oklch(0.165 0.016 258));
+  --surface-paper: light-dark(oklch(0.978 0.012 84), oklch(0.205 0.018 258));
+  --surface-sunken: light-dark(oklch(0.910 0.025 80), oklch(0.130 0.014 258));
+  --surface-overlay: light-dark(oklch(0.978 0.012 84 / 0.92), oklch(0.205 0.018 258 / 0.92));
+
+  /* 3. Ink & Hairline Strokes */
+  --ink-primary: light-dark(oklch(0.240 0.025 258), oklch(0.930 0.014 82));
+  --ink-secondary: light-dark(oklch(0.450 0.020 258), oklch(0.730 0.018 252));
+  --ink-muted: light-dark(oklch(0.610 0.016 80), oklch(0.520 0.016 252));
+  --ink-outline: light-dark(oklch(0.230 0.045 258), oklch(0.100 0.012 258));
+
+  --stroke-hairline: light-dark(oklch(0.855 0.020 80), oklch(0.300 0.020 256));
+  --stroke-strong: light-dark(oklch(0.220 0.015 75), oklch(0.460 0.024 256));
+  --grid-dot: light-dark(oklch(0.240 0.025 258 / 0.09), oklch(0.930 0.014 82 / 0.08));
+
+  /* 4. Semantic & Pedagogical Accents */
+  --accent-primary: light-dark(oklch(0.615 0.165 32), oklch(0.700 0.155 32));    /* Focus, Active Step, Entity A */
+  --accent-secondary: light-dark(oklch(0.575 0.105 190), oklch(0.690 0.115 190));/* Paired Entity B, Live Signal */
+  --accent-blueprint: light-dark(oklch(0.375 0.180 262), oklch(0.660 0.165 262));/* Technical / Byte / Schematic */
+  --accent-ink-contrast: oklch(0.985 0.005 84);
+
+  --status-safe: light-dark(oklch(0.550 0.135 152), oklch(0.700 0.140 152));
+  --status-warn: light-dark(oklch(0.650 0.155 72), oklch(0.780 0.145 82));
+  --status-danger: light-dark(oklch(0.530 0.190 26), oklch(0.690 0.175 24));
+  --status-ghost: light-dark(oklch(0.675 0.015 80), oklch(0.470 0.015 255));
+
+  /* 5. Elevation & Tactile Geometry */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-tactile: 2px 3px 0 var(--stroke-strong);
+  --shadow-card: 0 2px 0 var(--stroke-hairline);
+
+  /* 6. Dual-Pane / 3-Column Density Tokens */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --topbar-height: 52px;
+  --sidebar-width: 260px;
+  --inspector-width: 380px;
+  --dock-height: 60px;
+  --stage-min-height: 360px;
+
+  /* 7. Motion & Timing Curves */
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 150ms;
+  --dur-step: 320ms;
+}
+
+/* Manual theme toggles override OS color-scheme */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Optional Crisp Blueprint White-Blue Variant (e.g. Protocol / Byte Inspector) */
+:root[data-palette='blueprint'] {
+  --surface-canvas: light-dark(oklch(0.992 0.002 260), oklch(0.155 0.020 260));
+  --surface-paper: light-dark(oklch(1.000 0.000 0), oklch(0.195 0.022 260));
+  --surface-sunken: light-dark(oklch(0.958 0.008 258), oklch(0.120 0.018 260));
+  --accent-primary: light-dark(oklch(0.375 0.180 262), oklch(0.675 0.165 262));
+}
+
+/* Dual Reduced-Motion Guard (OS setting + User Settings toggle) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 1ms;
+    --dur-step: 1ms;
+  }
+}
+
+:root[data-reduce-motion='true'] {
+  --dur-micro: 1ms;
+  --dur-step: 1ms;
+}
+
+/* ==========================================================================
+   Base & Accessibility Utilities
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Procedural SVG Paper Grain Overlay (0 network bytes, non-interactive) */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Workbench Shell: Dual-Pane & 3-Column Grid
+   ========================================================================== */
+
+.wb-shell {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-rows: var(--topbar-height) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) var(--inspector-width);
+  grid-template-areas:
+    'topbar topbar'
+    'stage inspector'
+    'dock inspector';
+}
+
+.wb-shell[data-layout='triple'] {
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--inspector-width);
+  grid-template-areas:
+    'topbar topbar topbar'
+    'sidebar stage inspector'
+    'sidebar dock inspector';
+}
+
+.wb-topbar {
+  grid-area: topbar;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 var(--space-4);
+  background: var(--surface-paper);
+  border-bottom: var(--border-width) solid var(--stroke-hairline);
+}
+
+.wb-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.wb-progress-badge {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  border: var(--border-width) solid var(--stroke-hairline);
+  color: var(--ink-secondary);
+}
+
+.wb-sidebar {
+  grid-area: sidebar;
+  background: var(--surface-paper);
+  border-inline-end: var(--border-width) solid var(--stroke-hairline);
+  padding: var(--space-3);
+  overflow-y: auto;
+}
+
+.wb-stage {
+  grid-area: stage;
+  position: relative;
+  min-height: var(--stage-min-height);
+  overflow: hidden;
+  background-color: var(--surface-canvas);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.wb-inspector {
+  grid-area: inspector;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface-paper);
+  border-inline-start: var(--border-width) solid var(--stroke-hairline);
+  overflow-y: auto;
+}
+
+.wb-dock {
+  grid-area: dock;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--dock-height);
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface-paper);
+  border-top: var(--border-width) solid var(--stroke-hairline);
+}
+
+/* ==========================================================================
+   Floating Stage HUD & WebGL Graceful Fallback
+   ========================================================================== */
+
+.wb-hud-pill {
+  position: absolute;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--surface-overlay);
+  backdrop-filter: blur(8px);
+  border: var(--border-width) solid var(--stroke-strong);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-tactile);
+}
+
+.wb-hud-pill--bottom-right {
+  inset-block-end: var(--space-4);
+  inset-inline-end: var(--space-4);
+}
+
+.wb-hud-pill--top-left {
+  inset-block-start: var(--space-4);
+  inset-inline-start: var(--space-4);
+}
+
+.wb-fallback-banner {
+  display: none;
+  position: absolute;
+  inset: var(--space-4);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  text-align: center;
+  background: var(--surface-paper);
+  border: 1px dashed var(--stroke-strong);
+  border-radius: var(--radius-md);
+}
+
+.wb-stage[data-webgl='unavailable'] .wb-fallback-banner {
+  display: flex;
+}
+
+/* ==========================================================================
+   Step Bar & Playback Controls
+   ========================================================================== */
+
+.wb-playback {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.wb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--stroke-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-snappy),
+    background-color var(--dur-micro) ease;
+}
+
+.wb-btn:hover {
+  background: var(--surface-sunken);
+}
+
+.wb-btn:active {
+  transform: translateY(1px);
+}
+
+.wb-btn--primary {
+  background: var(--accent-primary);
+  color: var(--accent-ink-contrast);
+  box-shadow: var(--shadow-tactile);
+}
+
+.wb-btn--primary:hover {
+  filter: brightness(1.06);
+  background: var(--accent-primary);
+}
+
+.wb-btn[aria-pressed='true'] {
+  background: var(--ink-primary);
+  color: var(--surface-paper);
+}
+
+.wb-stepbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  overflow-x: auto;
+  padding: 2px 0;
+}
+
+.wb-step-pill {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--stroke-hairline);
+  background: var(--surface-canvas);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) ease, border-color var(--dur-micro) ease;
+}
+
+.wb-step-pill[data-visited='true'] {
+  border-color: var(--stroke-strong);
+  color: var(--ink-primary);
+}
+
+.wb-step-pill[aria-current='step'] {
+  background: var(--accent-primary);
+  border-color: var(--stroke-strong);
+  color: var(--accent-ink-contrast);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   3D-to-2D Callout Pins & Leader Lines
+   ========================================================================== */
+
+.wb-callout-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 15;
+}
+
+.wb-callout-layer[data-show-callouts='false'] {
+  display: none;
+}
+
+.wb-leader-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.wb-leader-line {
+  stroke: var(--ink-outline);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.wb-leader-line[data-occluded='true'] {
+  stroke-dasharray: 4 3;
+  opacity: 0.45;
+}
+
+.wb-callout {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--stroke-strong);
+  background: var(--surface-overlay);
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: opacity var(--dur-micro) ease, transform var(--dur-micro) var(--ease-snappy);
+}
+
+.wb-callout[data-occluded='true'] {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+.wb-callout[aria-selected='true'] {
+  background: var(--accent-primary);
+  color: var(--accent-ink-contrast);
+  box-shadow: var(--shadow-tactile);
+}
+
+/* ==========================================================================
+   Inline Parameter Scrubbers, Readouts & Tabbed Inspector
+   ========================================================================== */
+
+.wb-tabs {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: var(--border-width) solid var(--stroke-hairline);
+  padding-bottom: var(--space-2);
+}
+
+.wb-tab {
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.wb-tab[aria-selected='true'] {
+  background: var(--surface-canvas);
+  border-color: var(--stroke-strong);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.wb-card {
+  padding: var(--space-3);
+  background: var(--surface-canvas);
+  border: var(--border-width) solid var(--stroke-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* Inline editable token inside read-only code/explanation blocks */
+.wb-param-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border: 1px dashed var(--accent-blueprint);
+  border-radius: var(--radius-sm);
+  background: light-dark(oklch(0.375 0.180 262 / 0.08), oklch(0.660 0.165 262 / 0.16));
+  color: var(--accent-blueprint);
+  font-family: var(--font-mono);
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: ew-resize;
+}
+
+.wb-scrubber {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.wb-scrubber input[type='range'] {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--accent-primary);
+}
+
+.wb-readout {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-paper);
+  border: var(--border-width) solid var(--stroke-hairline);
+}
+
+/* Semantic Status Badges (Always pair with text/icon, never color alone) */
+.wb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  border: var(--border-width) solid currentColor;
+}
+
+.wb-badge[data-status='safe'] { color: var(--status-safe); }
+.wb-badge[data-status='warn'] { color: var(--status-warn); }
+.wb-badge[data-status='danger'] { color: var(--status-danger); }
+.wb-badge[data-status='ghost'] { color: var(--status-ghost); }
+
+/* ==========================================================================
+   Native Modal Dialog & Mobile Responsive Collapse
+   ========================================================================== */
+
+dialog.wb-dialog {
+  max-width: min(560px, 92vw);
+  padding: var(--space-4);
+  background: var(--surface-paper);
+  color: var(--ink-primary);
+  border: var(--border-width) solid var(--stroke-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-tactile);
+}
+
+dialog.wb-dialog::backdrop {
+  background: oklch(0.10 0.01 258 / 0.55);
+  backdrop-filter: blur(2px);
+}
+
+@media (max-width: 960px) {
+  .wb-shell,
+  .wb-shell[data-layout='triple'] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--topbar-height) minmax(var(--stage-min-height), 48dvh) auto auto;
+    grid-template-areas:
+      'topbar'
+      'stage'
+      'dock'
+      'inspector';
+  }
+
+  .wb-sidebar {
+    position: fixed;
+    inset-block: var(--topbar-height) 0;
+    inset-inline-start: 0;
+    width: min(84vw, var(--sidebar-width));
+    z-index: 60;
+    transform: translateX(-105%);
+    transition: transform var(--dur-step) var(--ease-snappy);
+    box-shadow: var(--shadow-tactile);
+  }
+
+  .wb-shell[data-drawer='open'] .wb-sidebar {
+    transform: translateX(0);
+  }
+
+  [dir='rtl'] .wb-sidebar {
+    transform: translateX(105%);
+  }
+
+  [dir='rtl'] .wb-shell[data-drawer='open'] .wb-sidebar {
+    transform: translateX(0);
+  }
+
+  .wb-inspector {
+    border-inline-start: 0;
+    border-top: var(--border-width) solid var(--stroke-hairline);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --stage-min-height: 280px;
+  }
+
+  /* Sticky compact step dock on narrow mobile viewports */
+  .wb-dock {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 30;
+  }
+}
+
+/* Disable keyframe/view-transition motion when reduced motion is active */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root[data-reduce-motion='true'] *,
+:root[data-reduce-motion='true'] *::before,
+:root[data-reduce-motion='true'] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
