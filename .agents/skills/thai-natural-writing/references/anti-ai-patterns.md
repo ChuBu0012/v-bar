@@ -22,11 +22,11 @@ Cut these immediately or replace with concrete facts / plain Thai:
 
 ---
 
-## 2. English Technical Terms vs Phonetic Thai Transliteration
+## 2. English Technical & Specialist Terms vs Phonetic Thai Transliteration
 
-Thai professionals (especially in tech, product, design, and modern offices) write common English technical terms **in English**, not phonetic Thai script and not stiff literal Thai translations.
+Thai speakers write common English technical terms, workplace words, and **specialist domain names or modifiers** (coffee, food, design, music, sports) **in English** whenever there is no widely naturalized Thai spelling — not forced phonetic Thai script and not stiff dictionary translations.
 
-| Avoid (Phonetic Thai / Stiff Translation) | Prefer (Natural Original English) | Example in Context |
+| Avoid (Phonetic Thai / Stiff Translation) | Prefer (Natural English / Native Thai) | Example in Context |
 |---|---|---|
 | `บั๊ก` / `ข้อผิดพลาดของโปรแกรม` | `Bug` | `ระบบ Test เจอ Bug ตรงหน้า Checkout` |
 | `เทสต์` / `ชุดเทสต์` | `Test` / `Automated Test` | `รัน Test ก่อนขึ้น Production` |
@@ -34,8 +34,13 @@ Thai professionals (especially in tech, product, design, and modern offices) wri
 | `ฟีดแบ็ก` / `เดดไลน์` | `Feedback` / `Deadline` | `รบกวนแจ้ง Feedback ก่อน Deadline วันพฤหัสครับ` |
 | `รีวิว` / `ดีพลอย` / `ฟีเจอร์` | `Review` / `Deploy` / `Feature` | `ช่วย Review PR ของ Feature นี้ก่อน Deploy` |
 | `แคช` / `ล็อก` / `สคีมา` | `Cache` / `Log` / `Schema` | `เช็ก Log แล้วเจอว่า Cache หลุดตอน Restart` |
+| `ซิงเกิล` / `ดับเบิล` / `ทริปเปิล` | `Single` / `Double` / `Triple` *(or drop if default)* | `Espresso` *(drop `(ซิงเกิล)` since single is default)*, `Double Shot` |
+| `เฟรนช์เพรส` / `โคลด์บรูว์` / `ริสเทรตโต` / `พัวร์โอเวอร์` | `French Press` / `Cold Brew` / `Ristretto` / `Pour-over` | `เมนูกาแฟสกัดเย็นอย่าง Cold Brew หรือชงด้วย French Press` |
 
-**Exception:** In strictly official/government Thai (`ภาษาราชการ`) or formal academic reports with strict style guides, follow the target institution's spelling policy (`ซอฟต์แวร์`, `ฐานข้อมูล`, `การทดสอบระบบ`).
+**Rules of thumb:**
+- **Naturalized everyday words are fine in Thai** (`ลาเต้`, `คาปูชิโน`, `อเมริกาโน`, `มอคค่า`), especially in consumer-facing prose, while specialist/niche foreign names (`Ristretto`, `Lungo`, `Doppio`, `Cortado`, `Breve`, `Espresso Base`) should stay in English.
+- **Drop redundant default qualifiers:** Never translate English clarifying parentheses literally when the base term already implies it (`Espresso (Single)` → `Espresso` or `เอสเปรสโซ`, not `เอสเปรสโซ (ซิงเกิล)`).
+- **Exception:** In strictly official/government Thai (`ภาษาราชการ`) or formal academic reports with strict style guides, follow the target institution's spelling policy (`ซอฟต์แวร์`, `ฐานข้อมูล`, `การทดสอบระบบ`).
 
 ---
 
@@ -53,6 +58,10 @@ Thai professionals (especially in tech, product, design, and modern offices) wri
    - *Good:* `อยากตั้งค่าเมื่อไหร่ กดปุ่มนี้ได้เลย ประหยัดเวลาขึ้นเยอะ`
 4. **Rigid 3-Sentence AI Essay Formula:**
    - Avoid defaulting to `ตั้งแต่ A, B ไปจนถึง C` + `ยังช่วยลด… ทำให้…` + `อย่างไรก็ตาม… เพราะ…` every time you explain pros and cons. Break the symmetry and anchor in concrete examples.
+5. **Literal Textbook / Dictionary UI Labels:**
+   - Never translate English UI labels word-for-word into science-textbook Thai. Ask how a real Thai user would say it on a menu or app screen:
+   - *Bad:* `ปริมาตรรวม` (*Total Volume*) / `เอกลักษณ์ทั่วโลก` (*Global Specialties*) / `เอสเปรสโซเบส` (*Espresso-based*)
+   - *Good:* `ปริมาณต่อ 1 แก้ว` or `ขนาดแก้ว` / `เมนูดังทั่วโลก` / `Espresso Base` or `เมนูกาแฟช็อต`
 
 ---
 

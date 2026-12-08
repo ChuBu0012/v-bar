@@ -1,0 +1,43 @@
+/* Coffee Atlas — Warm Specialty Café Design Tokens (Light Mode Only) */
+
+:root {
+  --color-canvas: #fbf7f0;
+  --color-surface: #f3eae0;
+  --color-surface-elevated: #fffdf9;
+  --color-surface-raised: #e9ddd0;
+  --color-ink: #2a1c13;
+  --color-body: #4a3527;
+  --color-muted: #7a6252;
+  --color-faint: #9b8372;
+  --color-hairline: #e3d5c3;
+
+  --color-primary: #c26430;
+  --color-primary-hover: #aa5323;
+  --color-on-primary: #fffdf9;
+  --color-accent: #d4954b;
+
+  --surface-header: rgba(251, 247, 240, 0.88);
+  --surface-pill-active: #2a1c13;
+  --color-on-pill-active: #fbf7f0;
+  --surface-pill-hover: rgba(42, 28, 19, 0.06);
+
+  --shadow-card: 0 4px 20px rgba(42, 28, 19, 0.04);
+  --shadow-elevated: 0 12px 32px rgba(42, 28, 19, 0.07);
+
+  color-scheme: light;
+
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-full: 9999px;
+
+  --header-height: 60px;
+  --touch-target: 44px;
+
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}

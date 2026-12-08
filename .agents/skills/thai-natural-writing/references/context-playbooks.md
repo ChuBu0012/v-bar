@@ -100,3 +100,22 @@ Select the playbook matching the user's situation. Keep register, pronouns, part
 
 **After (Natural Thai):**
 > การนำระบบสรุปเอกสารอัตโนมัติมาใช้กับคำร้อง 1,200 รายการ ช่วยลดเวลาตรวจสอบเฉลี่ยจาก 18 นาทีเหลือ 4 นาที โดยความแม่นยำในการดึงข้อมูลอยู่ที่ร้อยละ 94 ส่วนกรณีที่ผิดพลาดร้อยละ 6 เกิดจากไฟล์สแกนที่ภาพเบลอ ซึ่งแก้เบื้องต้นได้ด้วยการเพิ่มขั้นตอนคัดกรองความคมชัดก่อนส่งเข้าโมเดล
+
+---
+
+## 7. ข้อความ UI / แปลเมนูในแอป (UI Microcopy & Product Localization)
+
+- **Register:** Everyday natural Thai (`ภาษาใช้งานจริง`), scannable in 1 second, zero textbook/dictionary stiffness, zero spoken particles (`ครับ/ค่ะ/นะ`) on labels or buttons.
+- **English vs Thai Rule:** Keep specialist product/domain names and modifiers in original English when Thai has no natural spelling (`Ristretto`, `Lungo`, `Doppio`, `French Press`, `Cold Brew`, `Pour-over`, `Single`, `Double`, `Espresso Base`). Use Thai only for everyday naturalized words (`ลาเต้`, `อเมริกาโน`) or plain descriptive concepts.
+- **Label Localization Rule:** Translate by **user mental model**, never by dictionary gloss. Ask "what would a Thai shop/app actually write here?" (`Total Volume` → `ปริมาณต่อ 1 แก้ว` / `ขนาดแก้ว`, not `ปริมาตรรวม`; `Global Specialties` → `เมนูดังทั่วโลก`, not `เอกลักษณ์ทั่วโลก`).
+- **Avoid:** Redundant parenthetical defaults (`เอสเปรสโซ (ซิงเกิล)`, `ดอปปิโอ (ดับเบิลเอสเปรสโซ)`), forced phonetic transliteration (`ริสเทรตโต`, `พัวร์โอเวอร์`, `บอดี้` without context), and science-textbook nouns (`ปริมาตรรวม`, `ดำเนินการเสร็จสิ้น`).
+
+**Before (AI-translated UI):**
+> การ์ดเมนู: `เอสเปรสโซ (ซิงเกิล)` / `ดอปปิโอ (ดับเบิลเอสเปรสโซ)` / `กาแฟดริป (พัวร์โอเวอร์)` / `เฟรนช์เพรส`
+> แท็บหมวดหมู่: `เอสเปรสโซเบส` · `เอกลักษณ์ทั่วโลก`
+> ป้ายตัวเลข: `ปริมาตรรวม 180 ml` · `บอดี้ 36`
+
+**After (Natural Thai UI):**
+> การ์ดเมนู: `Espresso` / `Doppio` / `Drip Coffee` / `French Press` *(หรือ `เอสเปรสโซ` แบบไม่ใส่ `(ซิงเกิล)`)*
+> แท็บหมวดหมู่: `Espresso Base` · `เมนูดังทั่วโลก`
+> ป้ายตัวเลข: `ปริมาณต่อ 1 แก้ว 180 ml` · `Body 36` หรือ `ความหนักแน่น 36`
